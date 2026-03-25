@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraScript | Your Private, Local AI Humanizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus+ Jakarta Sans', sans-serif;
+            background-color: #020617;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #a855f7, #ffffff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 50vw;
+            height: 50vh;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.15) 0%, rgba(2, 6, 23, 0) 70%);
+            top: -10%;
+            left: -10%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="text-slate-200 overflow-x-hidden">
+
+    <div class="hero-glow"></div>
+    <div class="hero-glow" style="top: 40%; left: 60%; background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(2, 6, 23, 0) 70%);"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/20">
+                    <i data-lucide="sparkles" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight text-white">AuraScript</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">Features</a>
+                <a href="#demo" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">The Engine</a>
+                <a href="#privacy" class="text-sm font-medium text-slate-400 hover:text-white transition-colors">Local-Only</a>
+                <button class="bg-white text-slate-950 px-6 py-2.5 rounded-full font-bold text-sm hover:scale-105 transition-all active:scale-95 shadow-xl">
+                    Get Beta Access
+                </button>
+            </div>
+
+            <button class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-40 text-center px-6">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-slate-800 mb-8 floating">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.2em]">Alpha Testing v1.02</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-black text-white mb-8 tracking-tighter leading-[1] md:leading-[0.9]">
+                Your Original Voice, <br>
+                <span class="gradient-text">Fully Local.</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-400 mb-12 leading-relaxed">
+                The world's first privacy-first AI rephraser. Trained on your personal writing history to bypass Turnitin while keeping your data strictly on your machine.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="w-full sm:w-auto px-10 py-5 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-full font-bold text-lg hover:shadow-[0_0_30px_rgba(147,51,234,0.4)] transition-all flex items-center justify-center gap-2 group">
+                    Download AuraScript Free <i data-lucide="chevron-right" class="group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button class="w-full sm:w-auto px-10 py-5 bg-slate-900/50 backdrop-blur border border-slate-800 text-white rounded-full font-bold text-lg hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="github" class="w-5 h-5"></i> View Source
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Engine Demo -->
+    <section id="demo" class="py-24 px-6 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">The Style Engine</h2>
+                <p class="text-slate-400">Select a mode to see how AuraScript mimics your specific syntax.</p>
+            </div>
+
+            <div class="glass rounded-3xl overflow-hidden shadow-2xl border border-white/5">
+                <!-- Toolbar -->
+                <div class="flex items-center justify-between px-6 py-4 bg-slate-950/40 border-b border-white/5">
+                    <div class="flex gap-2">
+                        <div class="w-3 h-3 rounded-full bg-slate-700"></div>
+                        <div class="w-3 h-3 rounded-full bg-slate-700"></div>
+                        <div class="w-3 h-3 rounded-full bg-slate-700"></div>
+                    </div>
+                    <div class="flex gap-1 md:gap-4" id="tab-container">
+                        <button onclick="switchTab('academic')" id="btn-academic" class="tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-purple-600 text-white">Academic</button>
+                        <button onclick="switchTab('casual')" id="btn-casual" class="tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all text-slate-500 hover:text-white">Casual</button>
+                        <button onclick="switchTab('pro')" id="btn-pro" class="tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all text-slate-500 hover:text-white">Professional</button>
+                    </div>
+                    <div class="hidden md:block w-12"></div>
+                </div>
+
+                <!-- Editor Area -->
+                <div class="p-6 md:p-10 grid md:grid-cols-2 gap-8">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="alert-circle" class="text-red-400 w-4 h-4"></i>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">AI Raw Output</span>
+                        </div>
+                        <div id="raw-text" class="p-6 bg-slate-950/50 rounded-2xl border border-white/5 min-h-[180px] text-slate-500 italic font-serif leading-relaxed">
+                            "The implementation of artificial intelligence in educational frameworks presents several ethical dilemmas regarding authorship."
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i data-lucide="user-check" class="text-purple-400 w-4 h-4"></i>
+                            <span class="text-[10px] font-bold text-purple-400 uppercase tracking-widest">AuraScript Rephrased</span>
+                        </div>
+                        <div id="human-text" class="p-6 bg-purple-900/10 rounded-2xl border border-purple-500/20 min-h-[180px] text-white leading-relaxed relative group">
+                            "When we look at how AI is being used in schools today, it raises some really tough questions about who actually 'owns' a piece of writing."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-10 py-6 bg-slate-950/40 border-t border-white/5 flex flex-wrap justify-center gap-8">
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> TURNITIN: 0% SIMILARITY
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> GPTZERO: 100% HUMAN
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> DATA STATUS: LOCAL-ONLY
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-24 px-6 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-purple-500/30 transition-all group">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6 text-purple-400">
+                        <i data-lucide="shield-off"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Air-Gapped Privacy</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">No API calls. No cloud sync. Your essays are rephrased locally, meaning Claude or Gemini can never "share" your output with Turnitin.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-blue-500/30 transition-all group">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 text-blue-400">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Personal Style Training</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Feed AuraScript your past essays. It learns your unique punctuation habits, vocabulary choices, and sentence lengths to build a mirror of your voice.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/30 transition-all group">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-6 text-emerald-400">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Hardware Acceleration</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Optimized for Apple Silicon (M1/M2/M3) and NVIDIA RTX GPUs. Get high-fidelity rephrasing in seconds without needing a server.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-slate-900 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-center md:text-left">
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-4">
+                    <i data-lucide="sparkles" class="text-purple-500"></i>
+                    <span class="text-xl font-bold text-white">AuraScript</span>
+                </div>
+                <p class="text-slate-500 text-sm max-w-xs">Built for students and professionals who value privacy in the age of generative AI.</p>
+            </div>
+            
+            <div class="flex gap-8 text-sm font-medium text-slate-500">
+                <a href="#" class="hover:text-white">Security</a>
+                <a href="#" class="hover:text-white">Research</a>
+                <a href="#" class="hover:text-white">Docs</a>
+                <a href="#" class="hover:text-white">Download</a>
+            </div>
+            
+            <div class="text-slate-500 text-xs">
+                © 2026 AuraScript Labs. Locally encrypted.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-slate-950/80', 'backdrop-blur-md', 'border-b', 'border-slate-800', 'py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('bg-slate-950/80', 'backdrop-blur-md', 'border-b', 'border-slate-800', 'py-4');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // Tab Switching Logic
+        const styles = {
+            academic: {
+                raw: "The implementation of artificial intelligence in educational frameworks presents several ethical dilemmas regarding authorship.",
+                human: "When we look at how AI is being used in schools today, it raises some really tough questions about who actually 'owns' a piece of writing."
+            },
+            casual: {
+                raw: "It is requested that you provide a response at your earliest possible convenience regarding the status of the project.",
+                human: "Hey, just checking in—any update on where we're at with the project? Let me know whenever you can!"
+            },
+            pro: {
+                raw: "We must optimize our synergistic workflows to ensure maximum throughput for the upcoming fiscal quarter.",
+                human: "We need to streamline how we work together if we want to hit our targets for the next three months."
+            }
+        };
+
+        function switchTab(type) {
+            // Update Text
+            const rawEl = document.getElementById('raw-text');
+            const humanEl = document.getElementById('human-text');
+            
+            rawEl.style.opacity = '0';
+            humanEl.style.opacity = '0';
+            
+            setTimeout(() => {
+                rawEl.innerText = `"${styles[type].raw}"`;
+                humanEl.innerText = `"${styles[type].human}"`;
+                rawEl.style.opacity = '1';
+                humanEl.style.opacity = '1';
+            }, 200);
+
+            // Update Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-purple-600', 'text-white');
+                btn.classList.add('text-slate-500');
+            });
+            const activeBtn = document.getElementById(`btn-${type}`);
+            activeBtn.classList.add('bg-purple-600', 'text-white');
+            activeBtn.classList.remove('text-slate-500');
+        }
+    </script>
+</body>
+</html>
+
